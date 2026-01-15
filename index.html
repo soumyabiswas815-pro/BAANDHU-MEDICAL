@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BANDHU MEDICAL – Trusted Pharmacy & Medical Store</title>
+
+  <!-- =========================
+       GLOBAL STYLES
+       Color Palette:
+       White, Light Blue, Medical Green, Soft Gray
+       ========================= -->
+  <style>
+    :root{
+      --primary:#1e88e5;       /* light medical blue */
+      --secondary:#2e7d32;     /* medical green */
+      --bg:#f7f9fb;            /* soft gray background */
+      --text:#263238;
+      --muted:#607d8b;
+      --white:#ffffff;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:6px;
+      transition:0.3s;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    /* =========================
+       HEADER / BANNER
+       ========================= */
+    header{
+      background:var(--white);
+      box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .banner{
+      width:100%;
+      height:300px;
+      overflow:hidden;
+    }
+
+    /* 
+      Replace the image below with your own shop banner.
+      Just change the file at:
+      images/banner.jpg
+    */
+    .banner img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .store-info{
+      padding:20px;
+      text-align:center;
+    }
+
+    .store-info h1{
+      color:var(--secondary);
+      font-size:2.2rem;
+      margin-bottom:5px;
+    }
+
+    .store-info p{
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    /* =========================
+       PRODUCT SECTION
+       ========================= */
+    section{
+      padding:40px 20px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .section-title h2{
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .product-card{
+      background:var(--white);
+      border-radius:12px;
+      padding:15px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.05);
+      display:flex;
+      flex-direction:column;
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .product-card img{
+      height:160px;
+      object-fit:contain;
+      margin-bottom:10px;
+    }
+
+    .product-card h3{
+      font-size:1.05rem;
+      margin-bottom:5px;
+    }
+
+    .product-card p{
+      font-size:0.9rem;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-weight:bold;
+      color:var(--secondary);
+      margin-bottom:10px;
+    }
+
+    .actions{
+      margin-top:auto;
+      display:flex;
+      gap:10px;
+    }
+
+    .btn-cart{
+      flex:1;
+      background:var(--primary);
+      color:var(--white);
+      padding:8px;
+    }
+
+    .btn-buy{
+      flex:1;
+      background:var(--secondary);
+      color:var(--white);
+      padding:8px;
+    }
+
+    .btn-cart:hover,
+    .btn-buy:hover{
+      opacity:0.9;
+    }
+
+    /* =========================
+       FLOATING CART
+       ========================= */
+    .cart-icon{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:var(--primary);
+      color:var(--white);
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      z-index:1000;
+    }
+
+    .cart-count{
+      position:absolute;
+      top:-5px;
+      right:-5px;
+      background:red;
+      color:white;
+      width:20px;
+      height:20px;
+      font-size:12px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* =========================
+       CHECKOUT MODAL
+       ========================= */
+    .modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.5);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:2000;
+    }
+
+    .modal-content{
+      background:var(--white);
+      width:90%;
+      max-width:450px;
+      border-radius:12px;
+      padding:20px;
+    }
+
+    .modal-content h3{
+      text-align:center;
+      color:var(--secondary);
+      margin-bottom:15px;
+    }
+
+    .modal-content input,
+    .modal-content textarea{
+      width:100%;
+      padding:10px;
+      margin-bottom:10px;
+      border-radius:6px;
+      border:1px solid #ccc;
+    }
+
+    .upi-box{
+      background:var(--bg);
+      padding:10px;
+      text-align:center;
+      border-radius:6px;
+      margin-bottom:10px;
+      font-size:0.9rem;
+    }
+
+    .confirm-btn{
+      width:100%;
+      background:var(--secondary);
+      color:var(--white);
+      padding:10px;
+      font-size:1rem;
+    }
+
+    /* =========================
+       RESPONSIVE
+       ========================= */
+    @media(max-width:600px){
+      .banner{height:200px;}
+      .store-info h1{font-size:1.8rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       HEADER WITH BANNER
+       ========================= -->
+  <header>
+    <div class="banner">
+      <img src="images/banner.jpg" alt="BANDHU MEDICAL Banner">
+    </div>
+    <div class="store-info">
+      <h1>BANDHU MEDICAL</h1>
+      <p>Trusted Pharmacy & Healthcare Store</p>
+    </div>
+  </header>
+
+  <!-- =========================
+       PRODUCT LIST
+       ========================= -->
+  <section>
+    <div class="section-title">
+      <h2>Available Healthcare Products</h2>
+    </div>
+
+    <div class="products" id="productList">
+      <!-- Each product image path can be replaced easily from images/*.jpg -->
+    </div>
+  </section>
+
+  <!-- =========================
+       FLOATING CART ICON
+       ========================= -->
+  <div class="cart-icon" onclick="openCheckout()">
+    🛒
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+
+  <!-- =========================
+       CHECKOUT MODAL
+       ========================= -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <h3>Checkout</h3>
+      <input type="text" placeholder="Full Name" required>
+      <input type="tel" placeholder="Mobile Number" required>
+      <textarea placeholder="Delivery Address" rows="3"></textarea>
+
+     <div class="upi-box">
+  <p><strong>Scan & Pay using UPI</strong></p>
+
+  <!-- 
+    Replace the image below with your own UPI QR code.
+    Just change the file at:
+    images/upi-qr.png
+  -->
+  <img 
+    src="images/upi-qr.png" 
+    alt="UPI QR Code" 
+    style="width:160px; margin:10px auto; display:block;"
+  >
+
+  <p style="font-size:0.85rem; color:#555;">
+    UPI ID: bandhu@upi
+  </p>
+</div>
+
+
+      <button class="confirm-btn" onclick="confirmOrder()">Confirm Order</button>
+    </div>
+  </div>
+
+  <!-- =========================
+       JAVASCRIPT LOGIC
+       ========================= -->
+  <script>
+    const products = [
+      {name:"Pain Relief Tablets", desc:"Fast-acting relief from body pain and fever.", price:45, img:"images/pain-relief.jpg"},
+      {name:"Multivitamin Capsules", desc:"Daily essential vitamins and minerals.", price:180, img:"images/1multivitamin.jpg"},
+      {name:"Digital Thermometer", desc:"Accurate temperature measurement device.", price:250, img:"images/thermometer.jpg"},
+      {name:"Blood Pressure Monitor", desc:"Automatic BP monitoring for home use.", price:1850, img:"images/bp-monitor.jpg"},
+      {name:"Face Mask & Sanitizer", desc:"Personal protection and hygiene essentials.", price:120, img:"images/mask-sanitizer.jpg"},
+      {name:"First Aid Kit", desc:"Basic medical emergency essentials.", price:499, img:"images/first-aid.jpg"},
+      {name:"Protein Supplement", desc:"Supports muscle recovery and strength.", price:1299, img:"images/1protein.jpg"},
+      {name:"Ayurvedic Medicine", desc:"Herbal formulation for overall wellness.", price:210, img:"images/ayurvedic.jpg"},
+      {name:"Glucose Powder", desc:"Instant energy and hydration support.", price:95, img:"images/glucose.jpg"},
+      {name:"Medical Gloves", desc:"Disposable gloves for hygiene safety.", price:160, img:"images/mgloves.jpg"},
+    ];
+
+    const productList = document.getElementById("productList");
+    const cartCount = document.getElementById("cartCount");
+    let cart = 0;
+
+    products.forEach(p=>{
+      const card = document.createElement("div");
+      card.className="product-card";
+      card.innerHTML=`
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="price">₹${p.price}</div>
+        <div class="actions">
+          <button class="btn-cart" onclick="addToCart()">Add to Cart</button>
+          <button class="btn-buy" onclick="openCheckout()">Buy Now</button>
+        </div>
+      `;
+      productList.appendChild(card);
+    });
+
+    function addToCart(){
+      cart++;
+      cartCount.innerText = cart;
+    }
+
+    function openCheckout(){
+      document.getElementById("checkoutModal").style.display="flex";
+    }
+
+    function confirmOrder(){
+      document.getElementById("checkoutModal").style.display="none";
+      alert("Order placed successfully. Thank you for choosing BANDHU MEDICAL.");
+      cart = 0;
+      cartCount.innerText = 0;
+    }
+  </script>
+
+</body>
+</html>
